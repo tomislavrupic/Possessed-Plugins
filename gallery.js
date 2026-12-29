@@ -48,3 +48,19 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>filter(b.dat
 $('.win').onclick=()=>filter('win')
 
 filter('all')
+
+const portrait = $('.boss img')
+const original = { src: portrait.src, alt: portrait.alt }
+const transformed = {
+  src: 'media/oversampling.jpg',
+  alt: 'The master bus boss transforms into a four-eyed figure in gold and chrome.'
+}
+const oversample = $('#oversample')
+oversample.onclick = () => {
+  const active = oversample.getAttribute('aria-pressed') !== 'true'
+  oversample.setAttribute('aria-pressed', String(active))
+  Object.assign(portrait, active ? transformed : original)
+  $('.boss').classList.toggle('overloaded', active)
+  $('.cpu strong').textContent = active ? '2664%' : '666%'
+  $('#void-stats').hidden = !active
+}
