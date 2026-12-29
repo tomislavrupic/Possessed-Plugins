@@ -53,3 +53,5 @@ dialog::backdrop{background:#000e}.bar{padding:16px 20px}video{display:block;wid
 @media(min-width:851px){.full article:last-child{grid-column:1/-1;display:grid;grid-template-columns:48% 1fr;column-gap:4%;grid-template-rows:1fr auto auto 1fr}
 .full article:last-child .art{grid-row:1/5;aspect-ratio:1.62}.full article:last-child .num{align-self:end}.full article:last-child .links{align-self:start;margin:0}}
 @media(max-width:700px){.feature{grid-template-columns:1fr}.feature img{height:auto}.feature div{padding:22px}.feature h2{display:none}.feature p{font-size:15px}.feature .label{font-size:10px}nav{font-size:10px;gap:12px}.brand{gap:7px;font-size:16px}.actions{flex-wrap:wrap}}
+
+footer{flex-wrap:wrap;gap:16px}footer .home{color:var(--acid)}footer .home:hover{text-decoration:underline}@media(max-width:600px){footer .home{order:-1;width:100%}}
