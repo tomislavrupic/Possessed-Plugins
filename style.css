@@ -93,3 +93,8 @@ h3{font:720 clamp(24px,2.7vw,44px)/1.13 Type;letter-spacing:-.04em;margin:0;text
 #jam img{display:block;width:100%;height:auto;border-radius:6px}
 #jam .links a{color:var(--acid);font-size:14px}
 #jam .links a:hover{text-decoration:underline}
+.manuals{display:flex;align-items:baseline;gap:14px 20px;flex-wrap:wrap;border-top:var(--rule);padding-top:17px;margin-top:22px;font:530 14px Type}
+.manuals span{color:#b4b6bd;font:11px Menlo,monospace;text-transform:uppercase;letter-spacing:1px}
+.manuals a{color:var(--tint)}
+.manuals a:hover,.manuals a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:450px){.manuals span{width:100%}}
