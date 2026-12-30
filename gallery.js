@@ -18,7 +18,7 @@ const rows=items.map(([name,type,copy,tint,duration,platform],i)=>{
  row.id=keys[i]
  const manuals=['vesper','parallax','eclipse'].includes(keys[i]) ?
    `<div class="manuals"><span>Manuals · PDF</span>${['English','Galactic'].map(lang=>
-     `<a href="manuals/PXL-${name}-${lang}.pdf" aria-label="PXL ${name} ${lang} manual PDF">${lang} ↗</a>`).join('')}${keys[i]==='vesper'?'<a href="manuals/vesper/">Page images ↗</a>':''}</div>` : ''
+     `<a href="manuals/PXL-${name}-${lang}.pdf" aria-label="PXL ${name} ${lang} manual PDF">${lang} ↗</a>`).join('')}<a href="manuals/${keys[i]}/">Page images ↗</a></div>` : ''
  row.style.setProperty('--tint',tint)
  const url=keys[i]==='vesper'?'https://github.com/tomislavrupic/PXL-Vesper/releases/tag/v0.4.0':'https://tomislavrupic.github.io/PXL-'+slugs[i]+'/'
  const title='PXL '+name+(keys[i]==='strata'?' Possessed':'')
