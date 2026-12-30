@@ -9,45 +9,74 @@ const items=[
 ]
 const keys=['parallax','eclipse','strata','sauce','alloy','core','space']
 const slugs=['Parallax','Eclipse','Strata-Possessed','Secret-Sauce','Alloy-EQ','Analog-Core','Space-Site']
-const $=q=>document.querySelector(q),dialog=$('dialog'),video=$('video')
-let current=0,continuous=false
-function show(i,auto=false){
- current=(i+items.length)%items.length
- continuous=auto
- const key=keys[current]
- $('.bar strong').textContent='PXL '+items[current][0]
- $('#counter').textContent=(current+1)+' / 7'
- video.poster='media/'+key+'.jpg'
- video.src='media/'+key+'.mp4'
- if(!dialog.open)dialog.showModal()
- video.play().catch(()=>{})
-}
-items.forEach(([name,type,copy,tint,duration,platform],i)=>{
- const art=document.createElement('article')
- art.style.setProperty('--tint',tint)
- const slug=slugs[i]
- art.innerHTML=`<button class="art" aria-label="Play PXL ${name} demo"><img src="media/${keys[i]}.jpg" alt="PXL ${name} controls" loading="lazy"><span>▶ ${duration}</span></button>
- <div class="num">✳ &nbsp; ${type}</div>
- <h3>PXL ${name}${i===2?' Possessed':''}</h3><p>${copy}</p>
- <div class="links"><a href="https://tomislavrupic.github.io/PXL-${slug}/">Explore &amp; download ↗</a><span>${platform}</span></div>`
- art.querySelector('button').onclick=()=>show(i)
- $('#released').append(art)
+const $=q=>document.querySelector(q)
+const video=$('video')
+const sizes=[[800,1068],[800,1068],[800,490],[1086,1448],[800,674],[800,590],[800,494]]
+const rows=items.map(([name,type,copy,tint,duration,platform],i)=>{
+ const row=document.createElement('article')
+ row.style.setProperty('--tint',tint)
+ const url='https://tomislavrupic.github.io/PXL-'+slugs[i]+'/'
+ const title='PXL '+name+(i===2?' Possessed':'')
+ const [width,height]=sizes[i]
+ row.innerHTML=`<div class="preview" style="--ratio:${width/height}">
+   <a class="art" href="${url}"><img width="${width}" height="${height}" src="media/${keys[i]}.jpg" alt="Visit ${title}" loading="lazy"></a>
+ </div>
+ <div class="details">
+   <div class="num">✳ &nbsp; ${type}</div>
+   <h3>${title}</h3><p>${copy}</p>
+   <div class="links"><button class="demo">▶ Play demo · ${duration}</button><a href="${url}">Explore &amp; download ↗</a></div>
+   <small>${platform}</small>
+ </div>`
+ const button=row.querySelector('.demo')
+ const label=button.textContent
+ button.onclick=()=>current===i ? stopDemo() : playDemo(i)
+ $('#released').append(row)
+ return {row,button,label,title,preview:row.querySelector('.preview'),art:row.querySelector('.art')}
 })
-$('#all').onclick=()=>show(0,true)
-$('#next').onclick=()=>show(current+1,continuous)
-$('#prev').onclick=()=>show(current-1,continuous)
-$('#close').onclick=()=>dialog.close()
-video.onended=()=>{if(continuous){if(current===6)dialog.close();else show(current+1,true)}}
-dialog.onclose=()=>{video.pause();video.removeAttribute('src');video.load()}
+
+// Reuse one player so playback never overlaps, even during a playlist.
+let current=-1, continuous=false
+function stopDemo(){
+ if(current<0)return
+ const {button,label,art}=rows[current]
+ video.pause()
+ video.hidden=true
+ video.removeAttribute('src')
+ video.load()
+ art.hidden=false
+ button.textContent=label
+ continuous=false
+ current=-1
+}
+function playDemo(i,playlist=false){
+ stopDemo()
+ current=i
+ continuous=playlist
+ const {button,preview,art,title}=rows[i]
+ button.textContent='■ Stop demo'
+ art.hidden=true
+ preview.append(video)
+ video.hidden=false
+ video.setAttribute('aria-label',title+' demo')
+ video.poster='media/'+keys[i]+'.jpg'
+ video.src='media/'+keys[i]+'.mp4'
+ video.play().catch(()=>{ /* Native play remains available if autoplay is blocked. */ })
+ const bounds=preview.getBoundingClientRect()
+ if(playlist || bounds.top<0 || bounds.bottom>innerHeight)preview.scrollIntoView({block:'center'})
+}
+$('#all').onclick=()=>playDemo(rows.findIndex(({row})=>!row.hidden),true)
+video.onended=()=>{
+ const next=rows.findIndex(({row},i)=>i>current&&!row.hidden)
+ if(continuous&&next>=0)playDemo(next,true)
+ else stopDemo()
+}
 function filter(value){
  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===value)))
- document.querySelectorAll('article').forEach((el,i)=>el.style.display=value==='win'&&!items[i][5].includes('Windows')?'none':'')
- $('#released').classList.toggle('full',value!=='win')
+ rows.forEach(({row},i)=>row.hidden=value==='win'&&!items[i][5].includes('Windows'))
+ if(current>=0&&rows[current].row.hidden)stopDemo()
 }
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>filter(b.dataset.filter))
 $('.win').onclick=()=>filter('win')
-
-filter('all')
 
 const portrait = $('.boss img')
 const original = { src: portrait.src, alt: portrait.alt }
