@@ -1,7 +1,7 @@
 const items=[
  ['Parallax','Stereo imaging','Open a mono loop into stereo, centre the bass and move the sound around your headphones.','#9fbeff','0:23','Mac + Windows'],
  ['Eclipse','Granular delay','Turn a recording into 24 planets. Paint a rhythm on the orbit or play the planets with MIDI.','#ff7158','0:15','Mac + Windows'],
- ['Vesper','Vocal harmonizer','Play eight microphones, pull the wings to tune two voices and brush the cables to scatter a syllable.','#ffc36a','0:11','Mac · Apple silicon'],
+ ['Vesper','Vocal harmonizer','Play eight microphones, pull the wings to tune two voices and brush the cables to scatter a syllable.','#ffc36a','0:16','Mac · Apple silicon'],
  ['Strata','Compression','Push drums through two stages of compression. Drag the glass to drive the transformer.','#ffc374','0:11','Mac'],
  ['Secret Sauce','Tape effect','Send sound through glass pipes and switch on Wet to hear the tape start to wander.','#77ede2','0:32','Mac'],
  ['Alloy EQ','Equalizer','Solo the transient and tonal parts of a sound. Soften the attack or tame the ringing independently.','#ffaf79','0:10','Mac'],
@@ -65,7 +65,7 @@ function playDemo(i,playlist=false){
  video.hidden=false
  video.setAttribute('aria-label',title+' demo')
  video.poster=art.querySelector('img').src
- video.src='media/'+keys[i]+'.mp4'
+ video.src='media/'+keys[i]+'.mp4'+(keys[i]==='vesper'?'?performance=2':'')
  video.play().catch(()=>{ /* Native play remains available if autoplay is blocked. */ })
  const bounds=preview.getBoundingClientRect()
  if(playlist || bounds.top<0 || bounds.bottom>innerHeight)preview.scrollIntoView({block:'center'})
